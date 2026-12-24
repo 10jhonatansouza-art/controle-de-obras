@@ -529,6 +529,24 @@ function renderWorks() {
   worksGrid.innerHTML = state.works.map((work) => {
     const materialsInWork = state.materials.filter((material) => material.workIds.includes(work.id));
     const lowStockCount = materialsInWork.filter((material) => getBalance(material, work.id) < material.minimum).length;
+    const activeRentals = state.rentals
+      .filter((rental) => rental.workId === work.id && !rental.returnedAt)
+      .sort((first, second) => first.dueDate.localeCompare(second.dueDate));
+    const rentedQuantity = activeRentals.reduce((total, rental) => total + Number(rental.quantity), 0);
+    const rentalList = activeRentals.length
+      ? `<ul class="work-rentals-list">${activeRentals.map((rental) => {
+        const status = getRentalStatus(rental);
+        return `
+          <li class="work-rental-item">
+            <div class="work-rental-info">
+              <strong>${escapeHtml(rental.equipment)}</strong>
+              <span>Qtd. ${formatQuantity(rental.quantity)} · ${escapeHtml(rental.supplier)}</span>
+            </div>
+            <span class="status-pill ${status.className}"><span></span>${escapeHtml(status.label)}</span>
+          </li>
+        `;
+      }).join("")}</ul>`
+      : '<p class="work-rentals-empty">Nenhuma locação ativa nesta obra.</p>';
 
     return `
       <article class="work-card">
@@ -536,6 +554,13 @@ function renderWorks() {
         <h2>${escapeHtml(work.name)}</h2>
         <p class="work-location">${escapeHtml(work.location)}</p>
         <div class="work-card-stats"><span>${materialsInWork.length} materiais</span><span>${lowStockCount} saldos baixos</span></div>
+        <section class="work-rentals" aria-label="Ferramentas alugadas">
+          <div class="work-rentals-heading">
+            <h3>Ferramentas alugadas</h3>
+            <span>${formatQuantity(rentedQuantity)} ${rentedQuantity === 1 ? "unidade" : "unidades"}</span>
+          </div>
+          ${rentalList}
+        </section>
         <button class="text-button work-stock-button" type="button" data-open-stock="${escapeHtml(work.id)}">Ver estoque <span aria-hidden="true">→</span></button>
       </article>
     `;

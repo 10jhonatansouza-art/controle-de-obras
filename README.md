@@ -1,6 +1,6 @@
 # Controle de obras
 
-Protótipo demonstrativo para controlar obras, materiais, ferramentas próprias identificadas individualmente e ferramentas alugadas. Permite registrar entradas, consumo, atualizações de localização/condição, locações e devoluções, consultando o histórico das movimentações. Os dados ficam no armazenamento local do navegador; não há banco de dados, acesso compartilhado entre usuários ou módulo financeiro.
+Protótipo demonstrativo para controlar obras, materiais, ferramentas próprias identificadas individualmente e ferramentas alugadas. Permite registrar entradas, consumo, atualizações de localização/condição, locações e devoluções, consultar o histórico das movimentações e ver as locações ativas em cada obra. Os dados ficam no armazenamento local do navegador; não há banco de dados, acesso compartilhado entre usuários ou módulo financeiro.
 
 ## Requisitos
 

@@ -85,7 +85,7 @@ Permitir inventário físico por local e registrar diferenças entre a contagem 
 - **Visão geral:** itens em falta, estoque baixo, transferências pendentes, ferramentas próprias atrasadas e ferramentas alugadas próximas do vencimento ou com devolução atrasada.
 - **Estoque por local:** saldo disponível na empresa, em cada obra e em cada depósito.
 - **Detalhe do item:** dados do item, saldo por local e histórico completo.
-- **Obras:** materiais disponíveis, ferramentas sob responsabilidade da equipe e movimentações recentes.
+- **Obras:** materiais disponíveis, ferramentas sob responsabilidade da equipe, locações ativas e movimentações recentes.
 - **Transferências:** itens enviados, origem, destino, status e confirmação de recebimento.
 - **Ferramentas:** localização atual, responsável, prazo de devolução e condição.
 - **Ferramentas alugadas:** equipamentos por obra e locadora, período, vencimentos e status de devolução.
@@ -129,6 +129,7 @@ Permitir inventário físico por local e registrar diferenças entre a contagem 
 - Cadastro de ferramentas próprias por unidade, com código interno, número de série opcional, localização, responsável e condição.
 - Atualização de ferramentas próprias com registro de transferência, mudança de responsável e condição no histórico.
 - Cadastro de ferramentas alugadas por tipo e quantidade, alertas de prazo e registro de devolução e condição.
+- Visão de cada obra com as ferramentas alugadas ativas, quantidade, locadora e situação do prazo.
 - Histórico com registros de materiais, ferramentas próprias e locações, pesquisável por texto, categoria e local.
 - Dados de demonstração salvos apenas no navegador; sem banco compartilhado ou módulo financeiro.
 
