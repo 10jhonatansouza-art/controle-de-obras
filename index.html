@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172b25">
+    <title>Visão geral | Controle de obras</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <a class="brand" href="#" aria-label="Controle de obras - início">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span class="brand-name">CONTROLE<span>DE OBRAS</span></span>
+        </a>
+
+        <p class="nav-label">MENU</p>
+        <nav class="main-nav">
+          <button class="nav-link is-active" type="button" data-view-button="overview" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Visão geral</span>
+          </button>
+          <button class="nav-link" type="button" data-view-button="materials">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v14H4zM8 7V4h8v3M4 12h16"/></svg>
+            <span>Materiais</span>
+          </button>
+          <button class="nav-link" type="button" data-view-button="tools">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3 3 3M4 20l4.5-1 10.8-10.8a2.1 2.1 0 0 0-3-3L5.5 16 4 20zM13 5l2-2 6 6-2 2"/></svg>
+            <span>Ferramentas</span>
+          </button>
+          <button class="nav-link" type="button" data-view-button="rentals">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg>
+            <span>Locações</span>
+          </button>
+          <button class="nav-link" type="button" data-view-button="works">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/></svg>
+            <span>Obras</span>
+          </button>
+          <button class="nav-link" type="button" data-view-button="movements">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h8M8 17h4"/></svg>
+            <span>Movimentações</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Controle centralizado<br><strong>da sua operação</strong></span>
+        </div>
+      </aside>
+
+      <main id="inicio" class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb">Início <span aria-hidden="true">/</span> <strong id="breadcrumb-title">Visão geral</strong></div>
+          <div class="topbar-meta">
+            <span class="demo-label"><span aria-hidden="true"></span>Protótipo demonstrativo</span>
+            <span class="today" id="today"></span>
+            <button class="reset-button" id="reset-demo" type="button">Restaurar demonstração</button>
+            <div class="user-avatar" aria-label="Perfil do usuário">U</div>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-view" data-view-panel="overview">
+          <section class="welcome-row" aria-labelledby="page-title">
+            <div>
+              <p class="eyebrow">PAINEL DA EMPRESA</p>
+              <h1 id="page-title">Visão geral</h1>
+              <p class="welcome-copy">Acompanhe o que precisa de atenção nas suas obras.</p>
+            </div>
+            <label class="work-filter">
+              <span>Obra nas locações</span>
+              <select id="work-filter" aria-label="Filtrar locações por obra">
+                <option value="todas">Todas as obras</option>
+                <option value="Residencial Aurora">Residencial Aurora</option>
+                <option value="Edifício Horizonte">Edifício Horizonte</option>
+                <option value="Centro Logístico">Centro Logístico</option>
+              </select>
+            </label>
+          </section>
+
+          <section class="metrics-grid" aria-label="Resumo da operação">
+            <article class="metric-card">
+              <div class="metric-top"><span>Obras em andamento</span><span class="metric-icon icon-green" aria-hidden="true">O</span></div>
+              <strong class="metric-value" id="works-count">3</strong>
+              <span class="metric-note">obras cadastradas</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Saldos baixos</span><span class="metric-icon icon-orange" aria-hidden="true">!</span></div>
+              <strong class="metric-value"><span id="low-stock-count">5</span> <span class="value-unit">posições</span></strong>
+              <span class="metric-note"><span class="note-warning">Abaixo do estoque mínimo</span></span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-top"><span>Ferramentas próprias</span><span class="metric-icon icon-blue" aria-hidden="true">F</span></div>
+              <strong class="metric-value" id="owned-tool-count">4</strong>
+              <span class="metric-note">unidades identificadas</span>
+            </article>
+            <article class="metric-card metric-rental">
+              <div class="metric-top"><span>Ferramentas alugadas</span><span class="metric-icon icon-purple" aria-hidden="true">↻</span></div>
+              <strong class="metric-value"><span id="active-rental-count">4</span> <span class="value-unit">ativas</span></strong>
+              <span class="metric-note"><span class="note-warning" id="rental-due-note">2 vencem nos próximos 7 dias</span></span>
+            </article>
+          </section>
+
+          <section class="attention-panel" aria-labelledby="attention-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">ACOMPANHAMENTO</p>
+                <h2 id="attention-title">Precisa de atenção</h2>
+              </div>
+              <span class="attention-count">3 avisos</span>
+            </div>
+            <div class="attention-list">
+              <article class="attention-item">
+                <span class="attention-symbol symbol-orange" aria-hidden="true">!</span>
+                <div><strong>Estoque abaixo do mínimo</strong><p><span id="low-stock-message">4 materiais precisam de reposição</span></p></div>
+                <span class="attention-place" id="low-stock-works">3 obras</span>
+              </article>
+              <article class="attention-item">
+                <span class="attention-symbol symbol-purple" aria-hidden="true">↻</span>
+                <div><strong id="rental-alert-title">Locações próximas do vencimento</strong><p id="rental-alert-message">2 equipamentos vencem nesta semana</p></div>
+                <span class="attention-place" id="rental-alert-works">2 obras</span>
+              </article>
+              <article class="attention-item">
+                <span class="attention-symbol symbol-blue" aria-hidden="true">↗</span>
+                <div><strong>Ferramentas precisam de atenção</strong><p id="tool-issue-message">1 ferramenta precisa de reparo ou manutenção</p></div>
+                <span class="attention-place" id="tool-issue-count">1 unidade</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="rentals-panel" aria-labelledby="rentals-title">
+            <div class="section-heading rental-heading">
+              <div>
+                <p class="eyebrow">CONTROLE DE LOCAÇÃO</p>
+                <h2 id="rentals-title">Ferramentas alugadas</h2>
+                <p class="section-subtitle">Acompanhe equipamentos, prazos e locadoras por obra.</p>
+              </div>
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                <input id="rental-search" type="search" placeholder="Buscar equipamento ou locadora" aria-label="Buscar equipamento, obra ou locadora">
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">EQUIPAMENTO</th>
+                    <th scope="col">OBRA</th>
+                    <th scope="col">LOCADORA</th>
+                    <th scope="col">DEVOLUÇÃO PREVISTA</th>
+                    <th scope="col">STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="rental-rows"></tbody>
+              </table>
+              <p id="empty-state" class="empty-state" hidden>Nenhuma locação encontrada para essa busca.</p>
+            </div>
+            <div class="table-footer"><span>Exibindo <strong id="visible-count">4</strong> de <strong id="active-rental-total">4</strong> locações ativas</span><button type="button" class="text-button" data-open-view="rentals">Ver locações <span aria-hidden="true">→</span></button></div>
+          </section>
+
+          <footer class="page-footer">Painel inicial · Mais controles serão adicionados conforme o sistema evoluir.</footer>
+          </section>
+
+          <section class="page-view" data-view-panel="materials" hidden aria-labelledby="materials-title">
+            <div class="screen-heading">
+              <div>
+                <p class="eyebrow">ESTOQUE POR OBRA</p>
+                <h1 id="materials-title">Materiais</h1>
+                <p class="welcome-copy">Veja os saldos e registre entradas ou consumos.</p>
+              </div>
+              <button class="primary-button" id="new-material" type="button"><span aria-hidden="true">+</span> Novo material</button>
+            </div>
+            <div class="inventory-toolbar">
+              <label class="work-filter">
+                <span>Estoque na obra</span>
+                <select id="inventory-work" aria-label="Selecionar obra para consultar estoque"></select>
+              </label>
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                <input id="material-search" type="search" placeholder="Buscar material" aria-label="Buscar material">
+              </label>
+            </div>
+            <section class="rentals-panel data-panel" aria-label="Materiais disponíveis na obra">
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">MATERIAL</th>
+                      <th scope="col">UNIDADE</th>
+                      <th scope="col">SALDO</th>
+                      <th scope="col">MÍNIMO</th>
+                      <th scope="col">SITUAÇÃO</th>
+                      <th scope="col" aria-label="Ações"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="materials-rows"></tbody>
+                </table>
+                <p id="materials-empty" class="empty-state" hidden>Nenhum material encontrado nesta obra.</p>
+              </div>
+            </section>
+            <p class="prototype-note">Os dados deste protótipo ficam salvos somente neste navegador.</p>
+          </section>
+
+          <section class="page-view" data-view-panel="tools" hidden aria-labelledby="tools-title">
+            <div class="screen-heading">
+              <div>
+                <p class="eyebrow">FERRAMENTAS PRÓPRIAS</p>
+                <h1 id="tools-title">Ferramentas</h1>
+                <p class="welcome-copy">Cada unidade tem identificação, localização e responsável.</p>
+              </div>
+              <button class="primary-button" id="new-tool" type="button"><span aria-hidden="true">+</span> Cadastrar ferramenta</button>
+            </div>
+            <div class="inventory-toolbar">
+              <label class="work-filter">
+                <span>Local</span>
+                <select id="tool-location-filter" aria-label="Filtrar ferramentas por local"></select>
+              </label>
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                <input id="tool-search" type="search" placeholder="Buscar nome, código ou responsável" aria-label="Buscar ferramenta">
+              </label>
+            </div>
+            <section class="rentals-panel data-panel" aria-label="Ferramentas próprias cadastradas">
+              <div class="table-wrap">
+                <table class="data-table tool-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">FERRAMENTA</th>
+                      <th scope="col">LOCAL</th>
+                      <th scope="col">RESPONSÁVEL</th>
+                      <th scope="col">CONDIÇÃO</th>
+                      <th scope="col">SITUAÇÃO</th>
+                      <th scope="col" aria-label="Ações"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="tools-rows"></tbody>
+                </table>
+                <p id="tools-empty" class="empty-state" hidden>Nenhuma ferramenta encontrada.</p>
+              </div>
+              <div class="table-footer"><span>Exibindo <strong id="tools-count">0</strong> unidades</span></div>
+            </section>
+            <p class="prototype-note">Cada ferramenta é cadastrada individualmente. Os dados ficam salvos somente neste navegador.</p>
+          </section>
+
+          <section class="page-view" data-view-panel="works" hidden aria-labelledby="works-title">
+            <div class="screen-heading">
+              <div>
+                <p class="eyebrow">LOCAIS DA OPERAÇÃO</p>
+                <h1 id="works-title">Obras</h1>
+                <p class="welcome-copy">Cadastre e acompanhe os locais da empresa.</p>
+              </div>
+              <button class="primary-button" id="new-work" type="button"><span aria-hidden="true">+</span> Nova obra</button>
+            </div>
+            <div class="works-grid" id="works-grid"></div>
+            <p class="prototype-note">Os dados deste protótipo ficam salvos somente neste navegador.</p>
+          </section>
+
+          <section class="page-view" data-view-panel="rentals" hidden aria-labelledby="rentals-page-title">
+            <div class="screen-heading">
+              <div>
+                <p class="eyebrow">EQUIPAMENTOS DE TERCEIROS</p>
+                <h1 id="rentals-page-title">Locações</h1>
+                <p class="welcome-copy">Acompanhe onde estão e quando devem ser devolvidas.</p>
+              </div>
+              <button class="primary-button" id="new-rental" type="button"><span aria-hidden="true">+</span> Nova locação</button>
+            </div>
+            <div class="inventory-toolbar">
+              <label class="work-filter">
+                <span>Obra</span>
+                <select id="rental-page-work" aria-label="Filtrar locações por obra"></select>
+              </label>
+              <label class="work-filter">
+                <span>Situação</span>
+                <select id="rental-status-filter" aria-label="Filtrar locações por situação">
+                  <option value="ativas">Ativas</option>
+                  <option value="todas">Todas</option>
+                </select>
+              </label>
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                <input id="rental-page-search" type="search" placeholder="Buscar equipamento ou locadora" aria-label="Buscar equipamento, obra ou locadora">
+              </label>
+            </div>
+            <section class="rentals-panel data-panel" aria-label="Locações de equipamentos">
+              <div class="table-wrap">
+                <table class="data-table rental-management-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">EQUIPAMENTO</th>
+                      <th scope="col">OBRA</th>
+                      <th scope="col">LOCADORA</th>
+                      <th scope="col">DEVOLUÇÃO PREVISTA</th>
+                      <th scope="col">SITUAÇÃO</th>
+                      <th scope="col" aria-label="Ações"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="rental-page-rows"></tbody>
+                </table>
+                <p id="rental-page-empty" class="empty-state" hidden>Nenhuma locação encontrada.</p>
+              </div>
+              <div class="table-footer"><span>Exibindo <strong id="rental-page-count">0</strong> locações</span></div>
+            </section>
+            <p class="prototype-note">Este controle não inclui valores ou pagamentos. Os dados ficam salvos somente neste navegador.</p>
+          </section>
+
+          <section class="page-view" data-view-panel="movements" hidden aria-labelledby="movements-title">
+            <div class="screen-heading">
+              <div>
+                <p class="eyebrow">HISTÓRICO</p>
+                <h1 id="movements-title">Movimentações</h1>
+                <p class="welcome-copy">Consulte entradas, consumos, mudanças de local e devoluções.</p>
+              </div>
+            </div>
+            <div class="inventory-toolbar movement-toolbar">
+              <label class="work-filter">
+                <span>Tipo</span>
+                <select id="movement-category" aria-label="Filtrar movimentações por tipo">
+                  <option value="todas">Todos os tipos</option>
+                  <option value="material">Materiais</option>
+                  <option value="tool">Ferramentas próprias</option>
+                  <option value="rental">Locações</option>
+                </select>
+              </label>
+              <label class="work-filter">
+                <span>Local</span>
+                <select id="movement-location" aria-label="Filtrar movimentações por local"></select>
+              </label>
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                <input id="movement-search" type="search" placeholder="Buscar item ou responsável" aria-label="Buscar movimentação">
+              </label>
+            </div>
+            <section class="rentals-panel data-panel" aria-label="Histórico de movimentações">
+              <div class="table-wrap">
+                <table class="data-table movement-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">DATA</th>
+                      <th scope="col">MOVIMENTAÇÃO</th>
+                      <th scope="col">ITEM</th>
+                      <th scope="col">LOCAL</th>
+                      <th scope="col">QUANTIDADE</th>
+                      <th scope="col">DETALHES</th>
+                    </tr>
+                  </thead>
+                  <tbody id="movement-rows"></tbody>
+                </table>
+                <p id="movement-empty" class="empty-state" hidden>Nenhuma movimentação encontrada.</p>
+              </div>
+              <div class="table-footer"><span>Exibindo <strong id="movement-count">0</strong> registros</span></div>
+            </section>
+            <p class="prototype-note">O histórico do protótipo é demonstrativo e fica salvo somente neste navegador.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog class="form-dialog" id="material-dialog" aria-labelledby="material-dialog-title">
+      <form id="material-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">CADASTRO</p><h2 id="material-dialog-title">Novo material</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+        </div>
+        <label class="form-field">Nome do material<input name="name" required maxlength="80" placeholder="Ex.: Cimento CP II 50 kg"></label>
+        <div class="form-row">
+          <label class="form-field">Unidade
+            <select name="unit" required>
+              <option value="un">Unidade</option><option value="saco">Saco</option><option value="barra">Barra</option><option value="m">Metro</option><option value="kg">Quilograma</option><option value="L">Litro</option>
+            </select>
+          </label>
+          <label class="form-field">Estoque mínimo<input name="minimum" type="number" min="0" step="0.01" value="0" required></label>
+        </div>
+        <div class="form-row">
+          <label class="form-field">Obra
+            <select name="workId" id="material-work-choice" required></select>
+          </label>
+          <label class="form-field">Quantidade inicial<input name="quantity" type="number" min="0" step="0.01" value="0" required></label>
+        </div>
+        <p class="form-error" id="material-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Salvar material</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="form-dialog" id="movement-dialog" aria-labelledby="movement-dialog-title">
+      <form id="movement-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">ESTOQUE</p><h2 id="movement-dialog-title">Registrar movimentação</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+        </div>
+        <p class="dialog-context" id="movement-context"></p>
+        <label class="form-field">Tipo
+          <select name="kind" required><option value="entrada">Entrada</option><option value="consumo">Consumo</option></select>
+        </label>
+        <label class="form-field">Quantidade<input name="quantity" type="number" min="0.01" step="0.01" required></label>
+        <label class="form-field">Observação <span class="optional-label">(opcional)</span><input name="note" maxlength="120" placeholder="Ex.: Reposição para a equipe"></label>
+        <p class="form-error" id="movement-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Registrar</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="form-dialog" id="work-dialog" aria-labelledby="work-dialog-title">
+      <form id="work-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">CADASTRO</p><h2 id="work-dialog-title">Nova obra</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+        </div>
+        <label class="form-field">Nome da obra<input name="name" required maxlength="80" placeholder="Ex.: Reforma da sede"></label>
+        <label class="form-field">Cidade / estado<input name="location" required maxlength="80" placeholder="Ex.: Campinas - SP"></label>
+        <p class="form-error" id="work-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Salvar obra</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="form-dialog" id="tool-dialog" aria-labelledby="tool-dialog-title">
+      <form id="tool-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">FERRAMENTA PRÓPRIA</p><h2 id="tool-dialog-title">Cadastrar ferramenta</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+        </div>
+        <label class="form-field">Nome da ferramenta<input name="name" required maxlength="80" placeholder="Ex.: Furadeira de impacto"></label>
+        <label class="form-field">Número de série / patrimônio <span class="optional-label">(opcional)</span><input name="serial" maxlength="60" placeholder="Identificação do fabricante ou da empresa"></label>
+        <label class="form-field">Código interno gerado<input class="readonly-field" id="tool-code-preview" readonly></label>
+        <label class="form-field">Localização<select name="locationId" id="tool-location-choice" required></select></label>
+        <label class="form-field">Responsável <span class="optional-label">(opcional)</span><input name="responsible" maxlength="80" placeholder="Pessoa ou equipe da obra"></label>
+        <label class="form-field">Condição
+          <select name="condition" required><option value="boa">Em boas condições</option><option value="reparo">Precisa de reparo</option><option value="manutencao">Em manutenção</option></select>
+        </label>
+        <p class="form-error" id="tool-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Salvar ferramenta</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="form-dialog" id="tool-update-dialog" aria-labelledby="tool-update-title">
+      <form id="tool-update-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">ATUALIZAR CADASTRO</p><h2 id="tool-update-title">Ferramenta</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+        </div>
+        <p class="dialog-context" id="tool-update-context"></p>
+        <label class="form-field">Localização<select name="locationId" id="tool-update-location" required></select></label>
+        <label class="form-field">Responsável <span class="optional-label">(opcional)</span><input name="responsible" maxlength="80" placeholder="Pessoa ou equipe da obra"></label>
+        <label class="form-field">Condição
+          <select name="condition" required><option value="boa">Em boas condições</option><option value="reparo">Precisa de reparo</option><option value="manutencao">Em manutenção</option></select>
+        </label>
+        <label class="form-field">Observação <span class="optional-label">(opcional)</span><input name="note" maxlength="120" placeholder="Motivo da mudança"></label>
+        <p class="form-error" id="tool-update-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Salvar alterações</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="form-dialog" id="rental-dialog" aria-labelledby="rental-dialog-title">
+      <form id="rental-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">EQUIPAMENTO DE TERCEIROS</p><h2 id="rental-dialog-title">Nova locação</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+        </div>
+        <label class="form-field">Equipamento<input name="equipment" required maxlength="80" placeholder="Ex.: Betoneira 400 L"></label>
+        <div class="form-row">
+          <label class="form-field">Locadora<input name="supplier" required maxlength="80" placeholder="Nome da empresa"></label>
+          <label class="form-field">Quantidade<input name="quantity" type="number" min="1" step="1" value="1" required></label>
+        </div>
+        <label class="form-field">Obra<select name="workId" id="rental-work-choice" required></select></label>
+        <div class="form-row">
+          <label class="form-field">Data de início<input name="startDate" id="rental-start-date" type="date" required></label>
+          <label class="form-field">Devolução prevista<input name="dueDate" id="rental-due-date" type="date" required></label>
+        </div>
+        <p class="form-error" id="rental-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Salvar locação</button></div>
+      </form>
+    </dialog>
+
+    <dialog class="form-dialog" id="rental-return-dialog" aria-labelledby="rental-return-title">
+      <form id="rental-return-form">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">ENCERRAR LOCAÇÃO</p><h2 id="rental-return-title">Registrar devolução</h2></div>
+          <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+        </div>
+        <p class="dialog-context" id="rental-return-context"></p>
+        <label class="form-field">Data da devolução<input name="returnedAt" id="rental-return-date" type="date" required></label>
+        <label class="form-field">Condição do equipamento
+          <select name="condition" required><option value="bom">Devolvido em boas condições</option><option value="reparo">Precisa de reparo</option><option value="incompleto">Devolvido incompleto</option></select>
+        </label>
+        <p class="form-error" id="rental-return-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button class="secondary-button" type="button" data-close-dialog>Cancelar</button><button class="primary-button" type="submit">Confirmar devolução</button></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>
